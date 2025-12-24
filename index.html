@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christmas Greetings - Boway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #05051a;
+        font-family: 'Noto Sans SC', sans-serif;
+      }
+      #root {
+        width: 100vw;
+        height: 100vh;
+      }
+      /* 本地运行警告样式 */
+      #local-warning {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(5, 5, 26, 0.9);
+        backdrop-filter: blur(10px);
+        color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://esm.sh/three@0.182.0",
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.17.10?external=react,react-dom,three",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@9.121.3?external=react,react-dom,three,@react-three/fiber"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+
+    <!-- 本地环境检测脚本 -->
+    <div id="local-warning">
+      <div class="max-w-md bg-white/10 p-8 rounded-3xl border border-white/20">
+        <h2 class="text-2xl font-bold mb-4 text-red-400">本地预览提示</h2>
+        <p class="text-white/70 mb-6 text-sm leading-relaxed">
+          由于浏览器安全策略限制，3D 项目无法直接双击 HTML 文件运行。
+        </p>
+        <div class="text-left bg-black/30 p-4 rounded-xl mb-6 font-mono text-xs">
+          <p class="text-green-400"># 推荐运行方式：</p>
+          <p>1. 使用 VS Code 打开文件夹</p>
+          <p>2. 安装 "Live Server" 插件</p>
+          <p>3. 右键点击 index.html 选择 "Open with Live Server"</p>
+          <p class="mt-2 text-blue-400"># 命令行快速运行：</p>
+          <p>npx serve .</p>
+        </div>
+        <button onclick="document.getElementById('local-warning').style.display='none'" class="text-xs text-white/40 hover:text-white transition-colors">
+          强制关闭此提示（可能依然黑屏）
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // 检测是否为 file:// 协议
+      if (window.location.protocol === 'file:') {
+        document.getElementById('local-warning').style.display = 'flex';
+      }
+    </script>
+
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
